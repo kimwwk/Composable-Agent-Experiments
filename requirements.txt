@@ -1,0 +1,10 @@
+# Core AutoGen packages
+autogen-agentchat
+autogen-ext[openai]
+autogen-ext[azure]
+
+# Additional dependencies we'll need for BA Copilot
+jsonschema>=4.0.0
+pydantic>=2.0.0
+chromadb>=0.4.0
+pyyaml>=6.0
