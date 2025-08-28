@@ -15,9 +15,20 @@ Analyze and enhance the codebase using AutoGen framework:
 Maintain current application executability with potential performance improvements
 
 # Subtasks:
-## 1. Research AutoGen Framework Capabilities [pending]
+## 1. Enhance message handling using AutoGen framework [done]
 ### Dependencies: None
 ### Description: Study AutoGen documentation and references to identify enhancement opportunities for current codebase
 ### Details:
+<info added on 2025-08-28T19:03:29.396Z>
+Study refs/20250828-Autogen-Message.md to understand AutoGen's message framework and identify specific enhancement opportunities for the current ba_copilot implementation. Focus on message types, agent communication patterns, and internal event handling that could improve the existing architecture.
+</info added on 2025-08-28T19:03:29.396Z>
+<info added on 2025-08-28T19:16:51.243Z>
+Successfully implemented AutoGen TextMessage integration. Enhanced ba_copilot/tasks.py to return TextMessage objects instead of plain strings. The create_analysis_task() function now returns TextMessage with proper content and source attribution. Tested and confirmed working with existing examples.
+</info added on 2025-08-28T19:16:51.243Z>
 
+## 2. Implement AutoGen logging framework [pending]
+### Dependencies: None
+### Description: Integrate AutoGen's structured logging and trace logging capabilities into ba_copilot for better debugging and monitoring
+### Details:
+Study refs/20250828-Autogen-Logging.md to implement AutoGen's logging framework. Add both trace logging for debugging and structured logging for events. Enable proper logging configuration for ba_copilot operations.
 

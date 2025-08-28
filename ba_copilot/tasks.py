@@ -2,15 +2,16 @@
 Task construction utilities
 Handles the variable part of the Task/Agent separation per PRD Section 2
 """
+from autogen_agentchat.messages import TextMessage
 from .config import BAConfig
 
 
 def create_analysis_task(requirement_text: str, 
                         max_stories: int = None, 
                         max_ac_per_story: int = None,
-                        mode: str = None) -> str:
+                        mode: str = None) -> TextMessage:
     """
-    Create a task string for requirement analysis
+    Create a TextMessage for requirement analysis
     
     Args:
         requirement_text: The messy requirement to analyze
@@ -19,7 +20,7 @@ def create_analysis_task(requirement_text: str,
         mode: Analysis mode - "scoping" or "ticketing" (default from config)
         
     Returns:
-        Formatted task string with constraints and success criteria
+        TextMessage with formatted task content and constraints
     """
     # Use defaults from config if not specified
     max_stories = max_stories or BAConfig.DEFAULT_MAX_STORIES
@@ -32,7 +33,7 @@ def create_analysis_task(requirement_text: str,
     else:  # ticketing
         mode_criteria = "- Ensure strict schema compliance and fuller descriptions"
     
-    task = f"""
+    task_content = f"""
 Analyze this requirement and extract user stories with acceptance criteria:
 
 {requirement_text}
@@ -50,4 +51,7 @@ Success criteria:
 {mode_criteria}
 """
     
-    return task.strip()
+    return TextMessage(
+        content=task_content.strip(),
+        source="User"
+    )

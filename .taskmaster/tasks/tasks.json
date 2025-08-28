@@ -52,7 +52,16 @@
             "id": 1,
             "title": "Enhance message handling using AutoGen framework",
             "description": "Study AutoGen documentation and references to identify enhancement opportunities for current codebase",
-            "details": "<info added on 2025-08-28T19:03:29.396Z>\nStudy refs/20250828-Autogen-Message.md to understand AutoGen's message framework and identify specific enhancement opportunities for the current ba_copilot implementation. Focus on message types, agent communication patterns, and internal event handling that could improve the existing architecture.\n</info added on 2025-08-28T19:03:29.396Z>",
+            "details": "<info added on 2025-08-28T19:03:29.396Z>\nStudy refs/20250828-Autogen-Message.md to understand AutoGen's message framework and identify specific enhancement opportunities for the current ba_copilot implementation. Focus on message types, agent communication patterns, and internal event handling that could improve the existing architecture.\n</info added on 2025-08-28T19:03:29.396Z>\n<info added on 2025-08-28T19:16:51.243Z>\nSuccessfully implemented AutoGen TextMessage integration. Enhanced ba_copilot/tasks.py to return TextMessage objects instead of plain strings. The create_analysis_task() function now returns TextMessage with proper content and source attribution. Tested and confirmed working with existing examples.\n</info added on 2025-08-28T19:16:51.243Z>",
+            "status": "done",
+            "dependencies": [],
+            "parentTaskId": 4
+          },
+          {
+            "id": 2,
+            "title": "Implement AutoGen logging framework",
+            "description": "Integrate AutoGen's structured logging and trace logging capabilities into ba_copilot for better debugging and monitoring",
+            "details": "Study refs/20250828-Autogen-Logging.md to implement AutoGen's logging framework. Add both trace logging for debugging and structured logging for events. Enable proper logging configuration for ba_copilot operations.",
             "status": "in-progress",
             "dependencies": [],
             "parentTaskId": 4
@@ -62,7 +71,7 @@
     ],
     "metadata": {
       "created": "2025-08-28T18:31:24.498Z",
-      "updated": "2025-08-28T19:08:14.448Z",
+      "updated": "2025-08-28T19:39:35.053Z",
       "description": "Tasks for master context"
     }
   }
