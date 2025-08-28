@@ -2,33 +2,50 @@
 Session management with memory integration
 Handles the lifecycle of BA analysis sessions with context preservation
 """
+import datetime
+import logging
 from autogen_core.memory import ListMemory
 from autogen_agentchat.ui import Console
+from autogen_core import TRACE_LOGGER_NAME
 from .agent import create_ba_agent
 from .tasks import create_analysis_task
+from .logging_config import setup_autogen_logging
+
+# Standard Python logging pattern
+logger = logging.getLogger(f"{TRACE_LOGGER_NAME}.{__name__}")
 
 
 class BASession:
     """BA Copilot session with memory integration"""
     
-    def __init__(self, model=None):
+    def __init__(self, model=None, enable_logging=True):
         """
         Initialize BA session
         
         Args:
             model: Optional model name override
+            enable_logging: Enable AutoGen logging (default: True)
         """
         self.agent = None
         self.model_client = None
         self.memory = ListMemory()  # Session memory
         self.model = model
+        self.session_id = f"ba_session_{datetime.datetime.now().strftime('%Y%m%d_%H%M%S')}"
+        
+        # Set up logging globally if enabled
+        if enable_logging:
+            setup_autogen_logging(prefix="BA")
         
     async def start(self):
         """Initialize the BA agent with memory"""
+        logger.info(f"Starting BA session {self.session_id}")
+        
         self.agent, self.model_client = create_ba_agent(
             memory=self.memory,
             model=self.model
         )
+        
+        logger.info(f"BA agent initialized for session {self.session_id}")
         
     async def analyze_requirement(self, 
                                 requirement_text: str, 
@@ -46,21 +63,39 @@ class BASession:
         """
         if not self.agent:
             raise RuntimeError("Session not started. Call start() first.")
-            
-        # Create task with constraints
-        task = create_analysis_task(
-            requirement_text=requirement_text,
-            max_stories=max_stories,
-            max_ac_per_story=max_ac_per_story,
-            mode=mode
-        )
         
-        # Run the agent - memory automatically captures context
-        await Console(self.agent.run_stream(task=task))
+        # Log analysis start
+        req_preview = requirement_text[:80] + "..." if len(requirement_text) > 80 else requirement_text
+        logger.info(f"Starting analysis for: {req_preview}")
+        logger.debug(f"Analysis constraints - stories: {max_stories}, AC: {max_ac_per_story}, mode: {mode}")
+        
+        try:
+            # Create task with constraints
+            task = create_analysis_task(
+                requirement_text=requirement_text,
+                max_stories=max_stories,
+                max_ac_per_story=max_ac_per_story,
+                mode=mode
+            )
+            
+            # Run the agent with TextMessage - memory automatically captures context
+            await Console(self.agent.run_stream(task=task))
+            
+            # Log successful completion
+            logger.info("Analysis completed successfully")
+                
+        except Exception as e:
+            # Log error
+            logger.error(f"Analysis failed: {str(e)}")
+            raise
         
     async def close(self):
         """Clean up resources"""
+        logger.info(f"Closing BA session {self.session_id}")
+            
         if self.model_client:
             await self.model_client.close()
             self.model_client = None
             self.agent = None
+            
+        logger.info(f"BA session {self.session_id} closed")
