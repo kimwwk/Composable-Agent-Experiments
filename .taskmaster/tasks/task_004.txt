@@ -26,9 +26,15 @@ Study refs/20250828-Autogen-Message.md to understand AutoGen's message framework
 Successfully implemented AutoGen TextMessage integration. Enhanced ba_copilot/tasks.py to return TextMessage objects instead of plain strings. The create_analysis_task() function now returns TextMessage with proper content and source attribution. Tested and confirmed working with existing examples.
 </info added on 2025-08-28T19:16:51.243Z>
 
-## 2. Implement AutoGen logging framework [pending]
+## 2. Implement AutoGen logging framework [done]
 ### Dependencies: None
 ### Description: Integrate AutoGen's structured logging and trace logging capabilities into ba_copilot for better debugging and monitoring
 ### Details:
 Study refs/20250828-Autogen-Logging.md to implement AutoGen's logging framework. Add both trace logging for debugging and structured logging for events. Enable proper logging configuration for ba_copilot operations.
+
+## 3. Implement OpenTelemetry tracing integration [pending]
+### Dependencies: None
+### Description: Add OpenTelemetry support for distributed tracing and observability in ba_copilot following AutoGen framework patterns
+### Details:
+Study refs/20250828-Autogen-Tracing.md to implement OpenTelemetry tracing. Add instrumentation for agent operations, tool execution, and session lifecycle tracking. Enable distributed tracing capabilities for monitoring and debugging ba_copilot operations.
 

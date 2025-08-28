@@ -10,6 +10,7 @@ from autogen_core import TRACE_LOGGER_NAME
 from .agent import create_ba_agent
 from .tasks import create_analysis_task
 from .logging_config import setup_autogen_logging
+from .tracing_config import configure_otlp_tracing
 
 # Standard Python logging pattern
 logger = logging.getLogger(f"{TRACE_LOGGER_NAME}.{__name__}")
@@ -18,13 +19,14 @@ logger = logging.getLogger(f"{TRACE_LOGGER_NAME}.{__name__}")
 class BASession:
     """BA Copilot session with memory integration"""
     
-    def __init__(self, model=None, enable_logging=True):
+    def __init__(self, model=None, enable_logging=True, enable_tracing=True):
         """
         Initialize BA session
         
         Args:
             model: Optional model name override
             enable_logging: Enable AutoGen logging (default: True)
+            enable_tracing: Enable OpenTelemetry tracing (default: True)
         """
         self.agent = None
         self.model_client = None
@@ -35,6 +37,10 @@ class BASession:
         # Set up logging globally if enabled
         if enable_logging:
             setup_autogen_logging(prefix="BA")
+            
+        # Set up tracing globally if enabled (AutoGen will use this automatically)
+        if enable_tracing:
+            configure_otlp_tracing(service_name="ba-copilot")
         
     async def start(self):
         """Initialize the BA agent with memory"""

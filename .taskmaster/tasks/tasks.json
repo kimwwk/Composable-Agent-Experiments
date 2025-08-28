@@ -62,7 +62,16 @@
             "title": "Implement AutoGen logging framework",
             "description": "Integrate AutoGen's structured logging and trace logging capabilities into ba_copilot for better debugging and monitoring",
             "details": "Study refs/20250828-Autogen-Logging.md to implement AutoGen's logging framework. Add both trace logging for debugging and structured logging for events. Enable proper logging configuration for ba_copilot operations.",
-            "status": "in-progress",
+            "status": "done",
+            "dependencies": [],
+            "parentTaskId": 4
+          },
+          {
+            "id": 3,
+            "title": "Implement OpenTelemetry tracing integration",
+            "description": "Add OpenTelemetry support for distributed tracing and observability in ba_copilot following AutoGen framework patterns",
+            "details": "Study refs/20250828-Autogen-Tracing.md to implement OpenTelemetry tracing. Add instrumentation for agent operations, tool execution, and session lifecycle tracking. Enable distributed tracing capabilities for monitoring and debugging ba_copilot operations.\n<info added on 2025-08-28T20:49:39.814Z>\nImplementation completed successfully. Created tracing_config.py module with configure_otlp_tracing() function that initializes OpenTelemetry with default OTLP/GRPC exporter targeting localhost:4317. Added OTEL_SDK_DISABLED environment variable support to allow runtime disabling of tracing functionality. Integrated optional tracing capabilities into BASession class for session-level instrumentation. Validated implementation with Jaeger container deployment - confirmed traces are automatically exported to default OTLP endpoints and visible in Jaeger UI for monitoring agent operations and debugging workflows.\n</info added on 2025-08-28T20:49:39.814Z>",
+            "status": "done",
             "dependencies": [],
             "parentTaskId": 4
           }
@@ -71,7 +80,7 @@
     ],
     "metadata": {
       "created": "2025-08-28T18:31:24.498Z",
-      "updated": "2025-08-28T19:39:35.053Z",
+      "updated": "2025-08-28T20:50:51.949Z",
       "description": "Tasks for master context"
     }
   }
