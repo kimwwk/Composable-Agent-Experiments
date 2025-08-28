@@ -1,0 +1,48 @@
+{
+  "master": {
+    "tasks": [
+      {
+        "id": 1,
+        "title": "Foundation Setup",
+        "description": "Basic AutoGen agent that can accept and respond to requirements",
+        "details": "- AutoGen quickstart example runs successfully\n- Can accept a simple requirement string and respond\n- All dependencies installed and working",
+        "testStrategy": "Manual test with sample requirement input",
+        "status": "done",
+        "dependencies": [],
+        "priority": "high",
+        "subtasks": []
+      },
+      {
+        "id": 2,
+        "title": "Basic BA Domain Adaptation",
+        "description": "Transform generic assistant into BA-focused agent with proper task/agent separation",
+        "details": "- Agent has static BA system prompt (role, responsibilities, policies only)\n- Task contains variable constraints and success criteria\n- Can identify and extract user stories with acceptance criteria in natural language\n- Follows INVEST principles and Gherkin format",
+        "testStrategy": "Test with sample messy requirement, verify story extraction and format compliance",
+        "status": "done",
+        "dependencies": [
+          1
+        ],
+        "priority": "high",
+        "subtasks": []
+      },
+      {
+        "id": 3,
+        "title": "Memory Integration",
+        "description": "Add ListMemory for session context with clean modular architecture",
+        "details": "- Agent maintains context across interactions\n- Can reference previous requirements in session\n- Clean modular code structure (ba_copilot package)\n- Proper separation of concerns (agent, session, config, tasks)\n- Issue: ListMemory remains empty, not capturing chat history\n- Modular architecture complete, memory integration needs fix",
+        "testStrategy": "Multi-turn conversation test with memory context",
+        "status": "deferred",
+        "dependencies": [
+          2
+        ],
+        "priority": "high",
+        "subtasks": []
+      }
+    ],
+    "metadata": {
+      "created": "2025-08-28T18:31:24.498Z",
+      "updated": "2025-08-28T18:46:13.468Z",
+      "description": "Tasks for master context"
+    }
+  }
+}

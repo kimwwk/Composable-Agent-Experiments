@@ -1,0 +1,14 @@
+# Task ID: 2
+# Title: Basic BA Domain Adaptation
+# Status: done
+# Dependencies: 1
+# Priority: high
+# Description: Transform generic assistant into BA-focused agent with proper task/agent separation
+# Details:
+- Agent has static BA system prompt (role, responsibilities, policies only)
+- Task contains variable constraints and success criteria
+- Can identify and extract user stories with acceptance criteria in natural language
+- Follows INVEST principles and Gherkin format
+
+# Test Strategy:
+Test with sample messy requirement, verify story extraction and format compliance
