@@ -39,6 +39,9 @@ async def main() -> None:
     
     # Run the agent and stream the messages to the console
     await Console(agent.run_stream(task="What is the weather in New York?"))
+    await Console(agent.run_stream(task="What did you just say?"))
+    agent_state = await agent.save_state()
+    print(agent_state)
     
     # Close the connection to the model client
     await model_client.close()

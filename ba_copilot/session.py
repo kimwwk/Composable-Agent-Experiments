@@ -4,7 +4,7 @@ Handles the lifecycle of BA analysis sessions with context preservation
 """
 import datetime
 import logging
-from autogen_core.memory import ListMemory
+from autogen_core.memory import ListMemory, MemoryContent
 from autogen_agentchat.ui import Console
 from autogen_core import TRACE_LOGGER_NAME
 from .agent import create_ba_agent
@@ -45,6 +45,9 @@ class BASession:
     async def start(self):
         """Initialize the BA agent with memory"""
         logger.info(f"Starting BA session {self.session_id}")
+
+        content = MemoryContent(content="User prefers formal language", mime_type="text/plain")
+        await self.memory.add(content)
         
         self.agent, self.model_client = create_ba_agent(
             memory=self.memory,
