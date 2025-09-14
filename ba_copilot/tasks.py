@@ -34,6 +34,8 @@ def create_analysis_task(requirement_text: str,
         mode_criteria = "- Ensure strict schema compliance and fuller descriptions"
     
     task_content = f"""
+Before analyzing the requirement, search for any relevant historical analysis, similar requirements, or established patterns that might inform your analysis. Use available search tools to find related business analysis work.
+
 Analyze this requirement and extract user stories with acceptance criteria:
 
 {requirement_text}

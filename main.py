@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-BA Copilot - Main Entry Point
-Stage 3: Memory Integration
+AutoGen Framework - Main Entry Point
 
-This file evolves with each stage of development.
-Currently implements Stage 3 with session memory.
+Proof of Concept demonstrating AutoGen-based business analysis framework.
+Shows memory integration, agent workflows, and cross-requirement context handling.
+This serves as the foundation for building specialized multi-agent workflows.
 """
 import asyncio
 from dotenv import load_dotenv
@@ -14,17 +14,19 @@ from ba_copilot import BASession
 load_dotenv()
 
 
-async def test_stage3_memory():
-    """Test Stage 3: Memory integration with multi-turn conversation"""
-    print("BA Copilot - Stage 3: Memory Integration")
+async def demo_ba_workflow():
+    """Demonstrate BA agent workflow with memory integration and context handling"""
+    print("AutoGen Framework - Business Analysis PoC")
     print("=" * 60)
+    print("Demonstrating: BA Agent + Memory Integration + Context Handling")
+    print()
     
     # Create and start BA session
     session = BASession()
     await session.start()
     
     try:
-        # First requirement
+        # First requirement - establishes baseline context
         print("=== FIRST REQUIREMENT ===")
         requirement1 = """
         We need a user login system for our web application. Users should be able to register 
@@ -37,8 +39,8 @@ async def test_stage3_memory():
         
         print("\n" + "=" * 60)
         
-        # Second requirement - should reference first
-        print("=== SECOND REQUIREMENT (Should reference previous) ===")
+        # Second requirement - tests cross-requirement memory and context
+        print("=== SECOND REQUIREMENT (Tests context retention) ===")
         requirement2 = """
         Now we also need user profile management. Users should be able to update their 
         profile information, upload a profile picture, and manage their account settings.
@@ -53,15 +55,16 @@ async def test_stage3_memory():
         await session.close()
     
     print("\n" + "=" * 60)
-    print("🎉 Stage 3 Complete!")
+    print("🎉 Framework PoC Complete!")
     print("✓ Memory integration working")
     print("✓ Agent maintained context across requirements")
     print("✓ Clean modular architecture")
+    print("✓ Ready for extension with additional agent types")
 
 
 async def main():
-    """Main entry point - evolves with implementation stages"""
-    await test_stage3_memory()
+    """Main entry point for AutoGen framework demonstration"""
+    await demo_ba_workflow()
 
 
 if __name__ == "__main__":

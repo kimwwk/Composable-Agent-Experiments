@@ -1,6 +1,13 @@
 """
-Deterministic tools for BA Copilot
-Future home for schema_guard, gherkin_lint, rice_score, etc.
+Tools for BA Copilot - AutoGen workbench integration.
+
+Provides tools that can be used autonomously by AutoGen agents.
 """
 
-# Placeholder for future deterministic tools per PRD Section 7
+from .pinecone_tool import PineconeTool, PineconeSearchArgs, PineconeSearchResult
+
+__all__ = [
+    "PineconeTool",
+    "PineconeSearchArgs", 
+    "PineconeSearchResult"
+]

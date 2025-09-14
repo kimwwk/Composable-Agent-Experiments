@@ -30,6 +30,7 @@ class BASession:
         """
         self.agent = None
         self.model_client = None
+        self.workbench = None
         self.memory = ListMemory()  # Session memory
         self.model = model
         self.session_id = f"ba_session_{datetime.datetime.now().strftime('%Y%m%d_%H%M%S')}"
@@ -49,10 +50,15 @@ class BASession:
         content = MemoryContent(content="User prefers formal language", mime_type="text/plain")
         await self.memory.add(content)
         
-        self.agent, self.model_client = create_ba_agent(
+        self.agent, self.model_client, self.workbench = create_ba_agent(
             memory=self.memory,
             model=self.model
         )
+        
+        # Start workbench if available
+        if self.workbench:
+            await self.workbench.start()
+            logger.info("Pinecone workbench started successfully")
         
         logger.info(f"BA agent initialized for session {self.session_id}")
         
@@ -101,6 +107,11 @@ class BASession:
     async def close(self):
         """Clean up resources"""
         logger.info(f"Closing BA session {self.session_id}")
+        
+        # Close workbench if it exists
+        if self.workbench:
+            await self.workbench.stop()
+            self.workbench = None
             
         if self.model_client:
             await self.model_client.close()
