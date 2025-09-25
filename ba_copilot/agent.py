@@ -36,6 +36,8 @@ def create_ba_agent(memory=None, model=None):
         "name": BAConfig.AGENT_NAME,
         "model_client": model_client,
         "system_message": BA_AGENT_SYSTEM_PROMPT,
+        "max_tool_iterations": 10,
+        "reflect_on_tool_use": True
     }
     
     if memory is not None:
