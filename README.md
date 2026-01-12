@@ -1,5 +1,16 @@
 # AutoGen Framework
 
+## Why This Project Was Stopped
+
+**This multi-agent framework attempted to solve orchestration when the real problem is tool quality.**
+
+- **Architecture became the product** - Spent more time on agent coordination than making agents useful
+- **Complexity doesn't compound value** - Multiple agents communicating adds failure points, not capabilities
+- **Claude Code proved the opposite works better** - One capable agent + sub agent for specific tasks + native tools > many agents + orchestration layer
+- **Infrastructure is overhead** - Kafka, Redis, Kubernetes, service mesh don't make AI smarter
+
+**The lesson:** Better tools in one agent's hands beats complex agent choreography. Build capabilities, not coordination.
+
 ## Prerequisites
 
 - Python 3.10 or later
